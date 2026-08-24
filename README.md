@@ -273,8 +273,8 @@ Useful when the box is built by a script and nobody is going to open a browser:
 ```
 
 There is one policy variable per backend: `…POLICY_CLAUDE`, `…POLICY_CODEX`, `…POLICY_HERMES`. An
-OpenAI-compatible endpoint of your own takes the same pair with a `base_url` added, and
-`"provider":"openai"` rather than the `"openai-api"` that `.env.example` still shows:
+OpenAI-compatible endpoint of your own takes the same pair with a `base_url` added and
+`"provider":"openai"` (`openai-api` is a runner-side name, not a connection provider):
 
 ```bash
 -e HR_SECRET_GLOBAL_HARNESS_CONN_LOCAL='{"name":"local","provider":"openai","api_key":"…","base_url":"https://api.example.com/v1"}'
@@ -570,13 +570,11 @@ Backends are installed into your data volume rather than baked into the image, s
 want is a run-time setting:
 
 ```bash
-docker run -e HR_BACKENDS=claude,codex,hermes ...   # the default
+docker run -e HR_BACKENDS=claude,codex,hermes,pi,dsh ...   # the default
 ```
 
-**Known issue: any value that leaves out `hermes` makes the container exit immediately**
-with status 1 and no error message. `claude`, `codex` and `claude,codex` all do it, and the last
-line in the log is the install line for the backend it was working on, so it reads as if the
-install killed it, which it did not. Until that is fixed, leave `HR_BACKENDS` unset.
+Leave it unset for all five. Omit a name and that CLI is not installed. `claude,codex` is the
+usual subset when you do not want Hermes.
 
 Chromium is genuinely an image layer, so it stays a build flag:
 
